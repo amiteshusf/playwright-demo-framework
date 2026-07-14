@@ -3,7 +3,7 @@ import { LoginPage } from '../src/pages/LoginPage';
 import { InventoryPage } from '../src/pages/InventoryPage';
 import { getStandardUser } from '../src/fixtures/testData';
 
-test.describe('SauceDemo inventory smoke', () => {
+test.describe('SauceDemo inventory smoke - QSwarm validation', () => {
   test('inventory items and header visible after login', async ({ page }) => {
     const login = new LoginPage(page);
     const inventory = new InventoryPage(page);
@@ -17,6 +17,7 @@ test.describe('SauceDemo inventory smoke', () => {
     await inventory.isLoaded();
     await inventory.isHeaderVisible();
 
+    // QSwarm diff proof
     const count = await inventory.getItemCount();
     expect(count).toBeGreaterThan(0);
 
